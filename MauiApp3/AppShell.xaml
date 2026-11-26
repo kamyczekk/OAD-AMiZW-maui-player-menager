@@ -4,10 +4,10 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:MauiApp3"
-    Title="MauiApp3">
+    Title="Menedżer graczy">
 
     <ShellContent
-        Title="Home"
+        Title="Menedżer graczy"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 

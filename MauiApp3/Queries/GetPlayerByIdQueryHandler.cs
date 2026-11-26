@@ -1,4 +1,4 @@
-﻿using MauiApp3.Data;
+using MauiApp3.Data;
 using MauiApp3.Model;
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ namespace MauiApp3.Queries
         }
         public Player? Handle(GetPlayerByIdQuery query)
         {
-            return _playerRepository.Players.FirstOrDefault(player => player.Id == query.Id);
+            return _playerRepository.FindById(query.Id);
         }
     }
 }

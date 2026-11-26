@@ -1,89 +1,77 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiApp3.MainPage">
+             xmlns:vm="clr-namespace:MauiApp3.ViewModel"
+             xmlns:model="clr-namespace:MauiApp3.Model"
+             x:Class="MauiApp3.MainPage"
+             x:DataType="vm:MainViewModel">
+    <ContentPage.Resources>
+        <Style x:Key="SectionHeading" TargetType="Label">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+    </ContentPage.Resources>
 
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="29"
-            Spacing="15">
-            <Label 
-                Text="Dodaj gracza"
-                FontSize="24"
-                FontAttributes="Bold"/>
-            <Entry
-                Placeholder="Nazwa gracza"
-                Text="{Binding PlayerName}"/>
-            <Entry
-                Placeholder="Poziom gracza"
-                Keyboard="Numeric"
-                Text="{Binding PlayerLevel}"/>
-            <Button
-                Text="Dodaj gracza"
-                Command="{Binding AddPlayerCommandButton}" />
-            
-            
-            
-            
+    <Grid Padding="28,20" ColumnDefinitions="5*,6*" ColumnSpacing="28">
+        <ScrollView>
+            <VerticalStackLayout Spacing="9">
+                <Label Text="Dodaj gracza" Style="{StaticResource SectionHeading}" />
+                <Grid ColumnDefinitions="3*,2*" ColumnSpacing="8">
+                    <Entry Placeholder="Nazwa gracza" Text="{Binding PlayerName}" />
+                    <Entry Grid.Column="1" Placeholder="Poziom gracza" Keyboard="Numeric"
+                           Text="{Binding PlayerLevel}" />
+                </Grid>
+                <Button Text="Dodaj gracza" Command="{Binding AddPlayerCommandButton}" />
 
-            <Label
-                Text="Lista graczy"
-                FontSize="24"
-                FontAttributes="Bold"
-                Margin="0,20,0,0"/>
-            <CollectionView
-    ItemsSource="{Binding Players}"
-    HeightRequest="250">
+                <Label Text="Edytuj gracza" Style="{StaticResource SectionHeading}" Margin="0,16,0,0" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Entry Placeholder="Id gracza" SemanticProperties.Description="Id gracza do edycji"
+                           Keyboard="Numeric" Text="{Binding EditPlayerId}" />
+                    <Entry Grid.Column="1" Placeholder="Nowy poziom" Keyboard="Numeric"
+                           Text="{Binding EditedPlayerLevel}" />
+                </Grid>
+                <Entry Placeholder="Nowa nazwa" Text="{Binding EditedPlayerName}" />
+                <Button Text="Edytuj gracza" Command="{Binding EditPlayerCommandButton}" />
+                <Label Text="{Binding EditResult}" />
 
+                <Label Text="Usuń gracza" Style="{StaticResource SectionHeading}" Margin="0,16,0,0" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Entry Placeholder="Id gracza" SemanticProperties.Description="Id gracza do usunięcia"
+                           Keyboard="Numeric" Text="{Binding DeletePlayerId}" />
+                    <Button Grid.Column="1" Text="Usuń gracza" Command="{Binding DeletePlayerCommandButton}" />
+                </Grid>
+                <Label Text="{Binding DeleteResult}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10">
+            <Label Text="Lista graczy" Style="{StaticResource SectionHeading}" />
+            <Grid Grid.Row="1" Padding="10,4" ColumnDefinitions="56,*,80" ColumnSpacing="8">
+                <Label Text="Id" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="Nazwa" FontAttributes="Bold" />
+                <Label Grid.Column="2" Text="Poziom" FontAttributes="Bold" />
+            </Grid>
+            <CollectionView Grid.Row="2" ItemsSource="{Binding Players}" EmptyView="Brak graczy">
                 <CollectionView.ItemTemplate>
-
-                    <DataTemplate>
-
-                        <Grid
-                Padding="10"
-                ColumnDefinitions="50,*,100">
-
-                            <Label
-                    Grid.Column="0"
-                    Text="{Binding Id}" />
-
-                            <Label
-                    Grid.Column="1"
-                    Text="{Binding Name}" />
-
-                            <Label
-                    Grid.Column="2"
-                    Text="{Binding Level}" />
-
+                    <DataTemplate x:DataType="model:Player">
+                        <Grid Padding="10,8" ColumnDefinitions="56,*,80" ColumnSpacing="8">
+                            <Label Text="{Binding Id}" />
+                            <Label Grid.Column="1" Text="{Binding Name}" />
+                            <Label Grid.Column="2" Text="{Binding Level}" />
                         </Grid>
-
                     </DataTemplate>
-
                 </CollectionView.ItemTemplate>
-
             </CollectionView>
 
-
-            <Label
-                Text="Znajdź gracza"
-                FontSize="24"
-                FontAttributes="Bold"
-                Margin="0,20,0,0"/>
-
-            <Entry
-                Placeholder="Podaj Id gracza"
-                Keyboard="Numeric"
-                Text="{Binding PlayerId}"/>
-            <Button
-                Text="Szukaj"
-                Command="{Binding FindPlayerCommandButton}"/>
-            <Label
-                Text="Wynik"
-                FontAttributes="Bold"/>
-            <Label
-                Text="{Binding SearchResult}"
-                FontSize="18"/>
-        </VerticalStackLayout>
-    </ScrollView>
-
+            <VerticalStackLayout Grid.Row="3" Spacing="9">
+                <Label Text="Znajdź gracza" Style="{StaticResource SectionHeading}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <Entry Placeholder="Id gracza" SemanticProperties.Description="Id gracza do wyszukania"
+                           Keyboard="Numeric" Text="{Binding PlayerId}" />
+                    <Button Grid.Column="1" Text="Szukaj" Command="{Binding FindPlayerCommandButton}" />
+                </Grid>
+                <Label Text="{Binding SearchResult}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
 </ContentPage>
